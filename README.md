@@ -1,5 +1,7 @@
 # ZPad 一键安装脚本（非官方）
 
+[![CI](https://github.com/lilyco-42/zpad-install/actions/workflows/ci.yml/badge.svg)](https://github.com/lilyco-42/zpad-install/actions/workflows/ci.yml)
+
 [ZPad](https://github.com/helloxz/zpad) 是一款基于 [MyGo](https://mygo.run/) 的轻量、原生文本编辑器（Go 绘制 UI、无 WebView）。本仓库提供一键安装脚本，自动完成版本查询、下载、SHA256 校验、用户级安装与桌面菜单集成，无需 root。
 
 > 本仓库是非官方安装脚本，ZPad 本身由 [helloxz](https://github.com/helloxz) 开发并遵循 AGPL-3.0。
@@ -15,6 +17,8 @@ curl -fsSL https://raw.githubusercontent.com/lilyco-42/zpad-install/main/install
 ```sh
 curl -fsSL https://raw.githubusercontent.com/lilyco-42/zpad-install/main/install.sh | sh -s -- --mirror https://ghfast.top
 ```
+
+已安装的用户重复执行上述命令即可升级到最新版。
 
 ## 支持平台
 
