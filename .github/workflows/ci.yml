@@ -13,3 +13,53 @@ jobs:
         run: sh -n install.sh
       - name: ShellCheck
         run: shellcheck install.sh
+
+  linux-install:
+    name: Linux install smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install into a clean HOME
+        env:
+          HOME: ${{ runner.temp }}/home
+        run: |
+          mkdir -p "$HOME"
+          sh install.sh
+          test -x "$HOME/.local/zpad.app/zpad"
+          test -L "$HOME/.local/bin/zpad"
+          test -f "$HOME/.local/share/applications/zpad.desktop"
+          grep -qF "$HOME/.local/zpad.app/zpad" "$HOME/.local/share/applications/zpad.desktop"
+      - name: Uninstall
+        env:
+          HOME: ${{ runner.temp }}/home
+        run: |
+          sh install.sh --uninstall
+          test ! -d "$HOME/.local/zpad.app"
+          test ! -e "$HOME/.local/bin/zpad"
+
+  macos-install:
+    name: macOS install smoke test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install into a clean HOME
+        env:
+          HOME: ${{ runner.temp }}/home
+          ZPAD_NO_OPEN: '1'
+        run: |
+          mkdir -p "$HOME"
+          sh install.sh
+          if [ -d "/Applications/ZPad.app" ]; then
+            app="/Applications/ZPad.app"
+          else
+            app="$HOME/Applications/ZPad.app"
+          fi
+          test -d "$app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Contents/Info.plist")" = "com.xiaoz.zpad"
+      - name: Uninstall
+        env:
+          HOME: ${{ runner.temp }}/home
+        run: |
+          sh install.sh --uninstall
+          test ! -d "/Applications/ZPad.app"
+          test ! -d "$HOME/Applications/ZPad.app"
